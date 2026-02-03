@@ -27,6 +27,13 @@ htmlcov/
 *.swp
 *.swo
 
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+.terraform.lock.hcl
+terraform.tfvars
+
 # OS
 .DS_Store
 Thumbs.db

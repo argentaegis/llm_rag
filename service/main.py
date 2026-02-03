@@ -1,6 +1,11 @@
 """FastAPI application for RAG service."""
 
+import logging
+
 from fastapi import FastAPI
+
+from service.config import settings
+logging.basicConfig(level=getattr(logging, settings.log_level.upper()))
 
 app = FastAPI(
     title="RAG Service",

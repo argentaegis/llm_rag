@@ -1,0 +1,3 @@
+# Copy to terraform.tfvars and adjust for deployed env
+# aws_region       = "us-east-1"
+# stats_table_name = "rag_bandit_stats"

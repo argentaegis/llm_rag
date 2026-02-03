@@ -64,6 +64,7 @@ Use numeric prefixes for planning documents in this folder:
 - `00_` – Repo bootstrap (this document)
 - `01_` – API tests
 - `10_` – Shared schemas and config
-- `02_` – Bandit + DynamoDB
-- `03_` – OpenSearch client
+- `15_` – Terraform infra (DynamoDB tables)
+- `16_` – Terraform apply and verify
+- `20_` – Bandit + DynamoDB (requires 15_)
 - etc.
