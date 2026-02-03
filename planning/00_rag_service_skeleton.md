@@ -68,4 +68,5 @@ Use numeric prefixes for planning documents in this folder:
 - `16_` – Terraform apply and verify
 - `20_` – Bandit + DynamoDB (requires 15_)
 - `30_` – OpenSearch vector client
+- `40_` – Chunking utilities + stable IDs
 - etc.

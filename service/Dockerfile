@@ -6,8 +6,9 @@ WORKDIR /app
 COPY pyproject.toml ./
 RUN pip install --no-cache-dir -e .
 
-# Copy service code
+# Copy application code
 COPY service/ ./service/
+COPY ingest/ ./ingest/
 
 EXPOSE 8000
 
