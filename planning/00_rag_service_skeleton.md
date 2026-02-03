@@ -67,4 +67,5 @@ Use numeric prefixes for planning documents in this folder:
 - `15_` – Terraform infra (DynamoDB tables)
 - `16_` – Terraform apply and verify
 - `20_` – Bandit + DynamoDB (requires 15_)
+- `30_` – OpenSearch vector client
 - etc.

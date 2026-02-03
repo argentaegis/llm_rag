@@ -9,3 +9,21 @@ variable "stats_table_name" {
   type        = string
   default     = "rag_bandit_stats"
 }
+
+variable "opensearch_collection_name" {
+  description = "OpenSearch Serverless collection name"
+  type        = string
+  default     = "rag-vector"
+}
+
+variable "opensearch_index_name" {
+  description = "Default vector index name"
+  type        = string
+  default     = "rag-chunks"
+}
+
+variable "opensearch_vector_dimension" {
+  description = "Vector dimension (Titan V2 = 512)"
+  type        = number
+  default     = 512
+}

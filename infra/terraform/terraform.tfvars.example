@@ -1,3 +1,6 @@
 # Copy to terraform.tfvars and adjust for deployed env
-# aws_region       = "us-east-1"
-# stats_table_name = "rag_bandit_stats"
+# aws_region                  = "us-east-1"
+# stats_table_name            = "rag_bandit_stats"
+# opensearch_collection_name  = "rag-vector"
+# opensearch_index_name       = "rag-chunks"
+# opensearch_vector_dimension = 512

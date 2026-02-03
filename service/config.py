@@ -10,6 +10,7 @@ class Settings(BaseSettings):
     bedrock_model_id: str
     bedrock_embed_model_id: str
     opensearch_endpoint: str = ""
+    opensearch_vector_dimension: int = 512  # Titan Text Embeddings V2
     ddb_stats_table: str
     ddb_interactions_table: str
     log_level: str = "INFO"

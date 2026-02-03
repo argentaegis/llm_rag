@@ -19,10 +19,21 @@ terraform apply
 Defaults create:
 - DynamoDB table `rag_bandit_stats` in `us-east-1` (PAY_PER_REQUEST)
 - Partition key `arm_id` (string)
+- OpenSearch Serverless collection `rag-vector` (VECTORSEARCH, Titan V2 512 dims)
+- Encryption, network, and data access policies
 
 Set in `.env`:
 ```
 DDB_STATS_TABLE=rag_bandit_stats
+OPENSEARCH_ENDPOINT=<from terraform output opensearch_collection_endpoint>
+```
+
+## Verify
+
+After apply:
+```bash
+terraform output opensearch_collection_endpoint
+terraform output bandit_stats_table_name
 ```
 
 ## Deployed environment (optional)
@@ -30,6 +41,4 @@ DDB_STATS_TABLE=rag_bandit_stats
 Override variables via:
 - `terraform apply -var="stats_table_name=rag_bandit_stats_prod" -var="aws_region=us-west-2"`
 - Or copy `terraform.tfvars.example` to `terraform.tfvars` and edit (terraform.tfvars is gitignored)
-- Or set `TF_VAR_stats_table_name` and `TF_VAR_aws_region` env vars
-
-Output `bandit_stats_table_name` shows the created table name for your `.env`.
+- Or set `TF_VAR_*` env vars
