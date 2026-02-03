@@ -69,4 +69,5 @@ Use numeric prefixes for planning documents in this folder:
 - `20_` – Bandit + DynamoDB (requires 15_)
 - `30_` – OpenSearch vector client
 - `40_` – Chunking utilities + stable IDs
+- `50_` – Ingest pipeline (docs → text → chunks → embeddings → upsert)
 - etc.
