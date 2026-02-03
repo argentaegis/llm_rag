@@ -30,9 +30,10 @@ LLM_RAG/
 ├── pyproject.toml
 ├── .env.example
 ├── .gitignore
+├── common/               # shared config and clients (config, opensearch_client)
 ├── docs/                 # (existing, input documents)
 ├── planning/
-└── service/
+├── service/
     ├── Dockerfile
     ├── main.py
     └── README_service.md
@@ -70,4 +71,5 @@ Use numeric prefixes for planning documents in this folder:
 - `30_` – OpenSearch vector client
 - `40_` – Chunking utilities + stable IDs
 - `50_` – Ingest pipeline (docs → text → chunks → embeddings → upsert)
+- `60_` – RAG core (retrieval + prompting + answer + citations)
 - etc.

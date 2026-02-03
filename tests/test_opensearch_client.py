@@ -4,14 +4,14 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from service.opensearch_client import (
+from common.opensearch_client import (
     OPENSEARCH_NOT_CONFIGURED_MSG,
     knn_search,
     upsert_chunks,
 )
 
 
-@patch("service.opensearch_client.settings")
+@patch("common.opensearch_client.settings")
 def test_upsert_chunks_raises_when_not_configured(mock_settings):
     """upsert_chunks raises RuntimeError when OPENSEARCH_ENDPOINT is empty."""
     mock_settings.opensearch_endpoint = ""
@@ -19,7 +19,7 @@ def test_upsert_chunks_raises_when_not_configured(mock_settings):
         upsert_chunks("test-index", [])
 
 
-@patch("service.opensearch_client.settings")
+@patch("common.opensearch_client.settings")
 def test_knn_search_raises_when_not_configured(mock_settings):
     """knn_search raises RuntimeError when OPENSEARCH_ENDPOINT is empty."""
     mock_settings.opensearch_endpoint = ""
@@ -27,14 +27,15 @@ def test_knn_search_raises_when_not_configured(mock_settings):
         knn_search("test-index", [0.1] * 512, 5)
 
 
-@patch("service.opensearch_client._get_client")
-@patch("service.opensearch_client.settings")
+@patch("common.opensearch_client._get_client")
+@patch("common.opensearch_client.settings")
 def test_upsert_chunks_calls_bulk(mock_settings, mock_get_client):
     """upsert_chunks calls bulk with expected format when configured."""
     mock_settings.opensearch_endpoint = "stub.us-east-1.aoss.amazonaws.com"
 
     mock_client = MagicMock()
     mock_client.indices.exists.return_value = True
+    mock_client.bulk.return_value = {"errors": False}
     mock_get_client.return_value = mock_client
 
     chunks = [
@@ -57,8 +58,8 @@ def test_upsert_chunks_calls_bulk(mock_settings, mock_get_client):
     assert call_body[1]["text"] == "Hello"
 
 
-@patch("service.opensearch_client._get_client")
-@patch("service.opensearch_client.settings")
+@patch("common.opensearch_client._get_client")
+@patch("common.opensearch_client.settings")
 def test_knn_search_returns_results(mock_settings, mock_get_client):
     """knn_search returns parsed results when configured."""
     mock_settings.opensearch_endpoint = "stub.us-east-1.aoss.amazonaws.com"

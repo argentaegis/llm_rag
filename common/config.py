@@ -1,4 +1,4 @@
-"""Environment configuration for RAG service."""
+"""Environment configuration for RAG service and ingest."""
 
 from pydantic_settings import BaseSettings
 

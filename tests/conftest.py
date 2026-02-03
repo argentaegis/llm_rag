@@ -2,7 +2,7 @@
 
 import os
 
-# Set stub env before any service imports (needed for config validation)
+# Set stub env before any common/service imports (needed for config validation)
 for k, v in [
     ("BEDROCK_MODEL_ID", "stub"),
     ("BEDROCK_EMBED_MODEL_ID", "stub"),

@@ -47,14 +47,14 @@ Centralize environment config and request/response types.
 
 ### Files
 - `service/schemas.py`
-- `service/config.py`
+- `common/config.py`
 
 ### Acceptance checks
 - Pydantic models validate
 - app imports succeed without running AWS calls
 
 ### Cursor prompt
-"Add `service/config.py` and `service/schemas.py`.
+"Add `common/config.py` and `service/schemas.py`.
 - `config.py`: reads env vars, validates required ones, exposes a `Settings` object.
 - `schemas.py`: define Pydantic models for:
   - ChatRequest(session_id, question, max_tokens?, temperature?)
@@ -101,9 +101,7 @@ A minimal wrapper for:
 - knn search by embedding vector
 
 ### Files
-- `ingest/opensearch_client.py`
-- `service/opensearch_client.py` (shared or import from one place)
-- Optional: `common/opensearch_client.py`
+- `common/opensearch_client.py` (shared; ingest and service import from common)
 
 ### Acceptance checks
 - client constructs without error

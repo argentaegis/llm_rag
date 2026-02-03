@@ -93,7 +93,7 @@ python -m ingest.ingest --docs ./docs [--index rag-chunks] [--chunk-size 800] [-
 
 - **pypdf** or **PyMuPDF** for PDF extraction (add to `pyproject.toml`)
 - **boto3** (already present)
-- Import `service.opensearch_client` and `ingest.chunking`
+- Import `common.opensearch_client` and `ingest.chunking`
 
 ### 5. Config
 

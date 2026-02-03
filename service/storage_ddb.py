@@ -6,7 +6,7 @@ from typing import Literal
 import boto3
 
 from service.bandit import ARM_CONFIGS
-from service.config import settings
+from common.config import settings
 
 
 def _get_table():

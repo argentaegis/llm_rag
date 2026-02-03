@@ -40,7 +40,7 @@ A minimal wrapper for:
 | `infra/terraform/opensearch.tf` | OpenSearch Serverless collection, policies, vector index |
 | `infra/terraform/variables.tf` | Add OpenSearch vars (collection name, index name, vector dim) |
 | `infra/terraform/outputs.tf` | Add collection endpoint for `OPENSEARCH_ENDPOINT` |
-| `service/opensearch_client.py` | Shared client; ingest and RAG import from service |
+| `common/opensearch_client.py` | Shared client; ingest and RAG import from common |
 
 ---
 
@@ -53,7 +53,7 @@ A minimal wrapper for:
 | `OPENSEARCH_ENDPOINT` | Yes (for real connectivity) | Collection endpoint, e.g. `xxx.us-east-1.aoss.amazonaws.com` (no https:// prefix) |
 | `AWS_REGION` | Yes | Region for SigV4 auth; must match collection region |
 
-Config: `settings.opensearch_endpoint`, `settings.aws_region` (already in [service/config.py](service/config.py)).
+Config: `settings.opensearch_endpoint`, `settings.aws_region` (in [common/config.py](common/config.py)).
 
 **When endpoint is empty:** `upsert_chunks` and `knn_search` **raise** `RuntimeError("OpenSearch not configured: OPENSEARCH_ENDPOINT is empty")` on call.
 
@@ -91,7 +91,7 @@ Add OpenSearch Serverless to [infra/terraform](infra/terraform). Apply and verif
 ### 5. Client Implementation
 
 ```python
-# service/opensearch_client.py
+# common/opensearch_client.py
 OPENSEARCH_NOT_CONFIGURED_MSG = "OpenSearch not configured: OPENSEARCH_ENDPOINT is empty"
 
 def _get_client():

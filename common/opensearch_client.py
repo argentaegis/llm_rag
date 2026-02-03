@@ -5,7 +5,7 @@ import re
 import boto3
 from opensearchpy import AWSV4SignerAuth, OpenSearch, RequestsHttpConnection
 
-from service.config import settings
+from common.config import settings
 
 OPENSEARCH_NOT_CONFIGURED_MSG = "OpenSearch not configured: OPENSEARCH_ENDPOINT is empty"
 
@@ -71,7 +71,16 @@ def upsert_chunks(index: str, chunks: list[dict]) -> None:
             }
         )
     if actions:
-        client.bulk(body=actions, refresh=True)
+        resp = client.bulk(body=actions, refresh=True)
+        if resp.get("errors"):
+            failed = [i for i in resp.get("items", []) if "index" in i and i["index"].get("error")]
+            err_msg = "; ".join(
+                f"{i['index'].get('_id', '?')}: {i['index']['error'].get('reason', i['index']['error'])}"
+                for i in failed[:5]
+            )
+            if len(failed) > 5:
+                err_msg += f" ... and {len(failed) - 5} more"
+            raise RuntimeError(f"OpenSearch bulk errors: {err_msg}")
 
 
 def knn_search(index: str, query_vector: list[float], top_k: int) -> list[dict]:

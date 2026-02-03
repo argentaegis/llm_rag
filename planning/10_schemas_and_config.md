@@ -12,7 +12,7 @@ Centralize environment config and request/response types so all modules import a
 
 | File | Purpose |
 |------|---------|
-| [service/config.py](service/config.py) | Pydantic Settings: read env vars, validate required ones (AWS_REGION, DDB tables, etc.), expose `Settings` singleton |
+| [common/config.py](common/config.py) | Pydantic Settings: read env vars, validate required ones (AWS_REGION, DDB tables, etc.), expose `Settings` singleton; shared by service and ingest |
 | [service/schemas.py](service/schemas.py) | Pydantic models for ChatRequest, Citation, ChatResponse, FeedbackRequest, FeedbackResponse |
 
 ## config.py Design
@@ -52,7 +52,7 @@ Use `Literal[0, 1]` for reward to enforce 0/1 only. Make `RetrievalInfo` a neste
 
 ## Acceptance Criteria
 
-- `from service.config import Settings` and `from service.schemas import ChatRequest, ChatResponse, ...` succeed
+- `from common.config import Settings` and `from service.schemas import ChatRequest, ChatResponse, ...` succeed
 - Pydantic validation works: `ChatRequest(session_id="s1", question="q")` valid; `FeedbackRequest(request_id="x", reward=2)` raises
 - App starts without calling Bedrock/DynamoDB (config only reads env; no boto clients at import)
 

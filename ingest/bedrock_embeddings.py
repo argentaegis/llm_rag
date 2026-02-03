@@ -4,7 +4,7 @@ import json
 
 import boto3
 
-from service.config import settings
+from common.config import settings
 
 BEDROCK_NOT_CONFIGURED_MSG = "Bedrock embeddings not configured: BEDROCK_EMBED_MODEL_ID is empty or invalid"
 DEFAULT_DIMENSIONS = 512

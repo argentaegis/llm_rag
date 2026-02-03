@@ -7,6 +7,7 @@ COPY pyproject.toml ./
 RUN pip install --no-cache-dir -e .
 
 # Copy application code
+COPY common/ ./common/
 COPY service/ ./service/
 COPY ingest/ ./ingest/
 

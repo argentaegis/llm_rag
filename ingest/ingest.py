@@ -7,7 +7,7 @@ from pathlib import Path
 from ingest.bedrock_embeddings import embed_texts
 from ingest.chunking import chunk_text
 from ingest.text_extract import extract_text, SUPPORTED
-from service.opensearch_client import upsert_chunks
+from common.opensearch_client import upsert_chunks
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
 logger = logging.getLogger(__name__)
