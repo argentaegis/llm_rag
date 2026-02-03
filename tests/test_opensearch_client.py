@@ -52,7 +52,8 @@ def test_upsert_chunks_calls_bulk(mock_settings, mock_get_client):
 
     mock_client.bulk.assert_called_once()
     call_body = mock_client.bulk.call_args[1]["body"]
-    assert call_body[0] == {"index": {"_index": "test-index", "_id": "c1"}}
+    # OpenSearch Serverless vector collections do not support _id in bulk index
+    assert call_body[0] == {"index": {"_index": "test-index"}}
     assert call_body[1]["vector"] == [0.1] * 512
     assert call_body[1]["doc_id"] == "d1"
     assert call_body[1]["text"] == "Hello"

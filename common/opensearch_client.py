@@ -60,7 +60,8 @@ def upsert_chunks(index: str, chunks: list[dict]) -> None:
     _ensure_index(client, index)
     actions = []
     for chunk in chunks:
-        actions.append({"index": {"_index": index, "_id": chunk["id"]}})
+        # OpenSearch Serverless vector collections do not support _id in bulk index
+        actions.append({"index": {"_index": index}})
         actions.append(
             {
                 "vector": chunk["vector"],
@@ -71,11 +72,12 @@ def upsert_chunks(index: str, chunks: list[dict]) -> None:
             }
         )
     if actions:
-        resp = client.bulk(body=actions, refresh=True)
+        # OpenSearch Serverless does not support refresh=true on bulk
+        resp = client.bulk(body=actions)
         if resp.get("errors"):
             failed = [i for i in resp.get("items", []) if "index" in i and i["index"].get("error")]
             err_msg = "; ".join(
-                f"{i['index'].get('_id', '?')}: {i['index']['error'].get('reason', i['index']['error'])}"
+                str(i["index"]["error"].get("reason", i["index"]["error"]))
                 for i in failed[:5]
             )
             if len(failed) > 5:

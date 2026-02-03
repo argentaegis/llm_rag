@@ -78,7 +78,7 @@ Chunks include: `id`, `doc_id`, `chunk_id`, `text`, `source`, `vector`.
 
 ## Idempotency
 
-Re-running on the same docs does not create duplicates. Chunk IDs are stable (SHA256 of content). Upserts overwrite existing documents by `id`.
+**OpenSearch Serverless limitation:** Vector collections do not support custom document IDs in bulk index. Re-running ingest on the same docs will create additional documents (duplicates). For a clean re-ingest, delete the index first or use a different index name.
 
 ## Output
 
