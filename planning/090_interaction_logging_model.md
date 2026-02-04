@@ -109,8 +109,8 @@ Add `90_` to naming list in `planning/000_rag_service_skeleton.md` (already done
 
 ## Acceptance Criteria (Step 90)
 
-- [ ] Unit tests for create_interaction, get_interaction, set_interaction_reward pass.
-- [ ] Interaction record schema documented in README.
-- [ ] Schema verification confirms all required fields present.
-- [ ] **Project builds:** `docker build -f service/Dockerfile -t rag-service .` succeeds.
-- [ ] **All tests pass:** `pytest` (full suite) passes.
+- [x] Unit tests for create_interaction, get_interaction, set_interaction_reward pass.
+- [x] Interaction record schema documented in README.
+- [x] Schema verification confirms all required fields present.
+- [x] **Project builds:** `docker build -f service/Dockerfile -t rag-service .` succeeds.
+- [x] **All tests pass:** `pytest` (unit tests) passes. Smoke tests require full RAG service running.

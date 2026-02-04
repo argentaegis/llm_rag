@@ -118,6 +118,21 @@ SERVICE_URL=http://localhost:8000 pytest tests/smoke/ -m smoke -v
 
 Smoke tests are excluded from the default `pytest` run (unit tests only).
 
+## Interaction logging model
+
+Each chat request is logged to the `rag_interactions` DynamoDB table for eval and debugging. Records are created on `/chat` and updated on `/feedback` when a reward is submitted.
+
+| Attribute   | Type | When set | Notes                                                                 |
+|-------------|------|----------|-----------------------------------------------------------------------|
+| request_id  | S (PK) | create | UUID4                                                                 |
+| session_id  | S    | create   | From ChatRequest                                                      |
+| question    | S    | create   | From ChatRequest                                                      |
+| arm_id      | S    | create   | A/B/C/D                                                               |
+| retrieved   | L    | create   | [{doc_id, chunk_id, score}, ...]; scores as Decimal                   |
+| latency_ms  | N    | create   | Integer                                                               |
+| created_at  | S    | create   | ISO timestamp                                                         |
+| reward      | N    | feedback | 0 or 1; absent until feedback                                        |
+
 ## Endpoints
 
 | Method | Path | Description |
