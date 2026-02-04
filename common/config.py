@@ -14,7 +14,7 @@ class Settings(BaseSettings):
     ddb_stats_table: str
     ddb_interactions_table: str
     log_level: str = "INFO"
-    similarity_threshold: float = 0.5
+    similarity_threshold: float = 0.4
 
     model_config = {"env_file": ".env", "extra": "ignore"}
 

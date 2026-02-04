@@ -11,7 +11,7 @@
 | Category | Requirement |
 |----------|-------------|
 | **Terraform** | OpenSearch Serverless from [30_](30_opensearch_client.md); no new Terraform |
-| **Env vars** | `OPENSEARCH_ENDPOINT`, `AWS_REGION`, `BEDROCK_MODEL_ID`, `BEDROCK_EMBED_MODEL_ID`; `SIMILARITY_THRESHOLD` (default 0.5) already in config |
+| **Env vars** | `OPENSEARCH_ENDPOINT`, `AWS_REGION`, `BEDROCK_MODEL_ID`, `BEDROCK_EMBED_MODEL_ID`; `SIMILARITY_THRESHOLD` (default 0.4) already in config |
 | **IAM** | Bedrock `InvokeModel` (generation + embeddings); OpenSearch data access |
 | **Index** | Default `rag-chunks`; must exist and be populated for real retrieval |
 

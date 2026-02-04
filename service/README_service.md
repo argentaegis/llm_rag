@@ -28,6 +28,32 @@ pip install -e .
 uvicorn service.main:app --reload --port 8000
 ```
 
+## Test RAG Pipeline (manual)
+
+Run the RAG pipeline directly from Python to verify retrieval and generation. Requires `.env` configured and index populated.
+
+```bash
+uv run python -c "
+from service.rag import rag_answer
+result = rag_answer('Who is Andrew?', {'top_k': 4, 'prompt_variant': 'A'})
+print('Answer:', result['answer'])
+print('Citations:', len(result['citations']))
+print('Scores:', result['retrieval_info']['scores'])
+"
+```
+
+Or with venv activated:
+
+```bash
+python -c "
+from service.rag import rag_answer
+result = rag_answer('Who is Andrew?', {'top_k': 4, 'prompt_variant': 'A'})
+print('Answer:', result['answer'])
+print('Citations:', len(result['citations']))
+print('Scores:', result['retrieval_info']['scores'])
+"
+```
+
 ## Endpoints
 
 | Method | Path | Description |
