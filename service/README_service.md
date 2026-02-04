@@ -28,19 +28,7 @@ curl http://localhost:8000/ready
 # 200 + {"ready":true,"checks":{...}} if OK; 503 if misconfigured
 ```
 
-## Verify Docker configuration
-
-If `/chat` returns 500 or smoke tests fail, the container may be misconfigured:
-
-```bash
-# Check running service
-./tools/verify_docker_config.sh
-
-# Or start container with correct env and verify
-./tools/verify_docker_config.sh --start
-```
-
-Ensure `docker run` includes `--env-file .env` so the container gets AWS/Bedrock/OpenSearch/DynamoDB config. The `/ready` endpoint reports which backends are configured (200=OK, 503=misconfigured).
+If `/chat` returns 500 or smoke tests fail, ensure `docker run` includes `--env-file .env` so the container gets AWS/Bedrock/OpenSearch/DynamoDB config. The `/ready` endpoint reports which backends are configured (200=OK, 503=misconfigured).
 
 ## Local Run
 

@@ -39,7 +39,7 @@ terraform.tfvars
 Thumbs.db
 
 # planning
-.planning/
+planning/
 
 # docs: ignore contents, retain folder via .gitkeep
 docs/*
