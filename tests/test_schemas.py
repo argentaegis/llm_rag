@@ -12,7 +12,7 @@ def test_chat_request_valid():
     assert req.session_id == "s1"
     assert req.question == "q"
     assert req.max_tokens == 512
-    assert req.temperature == 0.3
+    assert req.temperature == 0.2
 
 
 def test_feedback_request_valid():

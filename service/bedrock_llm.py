@@ -14,7 +14,7 @@ MAX_RETRIES = 2
 TIMEOUT_SECONDS = 60
 
 
-def generate(prompt: str, max_tokens: int = 600, temperature: float = 0.1) -> str:
+def generate(prompt: str, max_tokens: int = 600, temperature: float = 0.2) -> str:
     """Invoke Bedrock Claude 3 model to generate a response.
 
     Args:

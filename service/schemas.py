@@ -11,7 +11,7 @@ class ChatRequest(BaseModel):
     session_id: str
     question: str
     max_tokens: int = 512
-    temperature: float = 0.3
+    temperature: float = 0.2
 
 
 class Citation(BaseModel):

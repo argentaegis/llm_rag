@@ -78,6 +78,29 @@ print('Scores:', result['retrieval_info']['scores'])
 "
 ```
 
+## Offline evaluation
+
+Run the eval harness to compare all four arms (A–D) on a fixed question set and produce a report. Requires `.env` configured and OpenSearch index populated.
+
+```bash
+# Default: eval/questions.jsonl → eval/reports/YYYYMMDDHHMMSS_report.md, index rag-chunks
+uv run python -m eval.run_eval
+```
+
+With options:
+
+```bash
+uv run python -m eval.run_eval --questions eval/questions.jsonl --report eval/reports/20250101120000_report.md --index rag-chunks
+```
+
+Or with venv activated:
+
+```bash
+python -m eval.run_eval
+```
+
+The report (default `eval/reports/YYYYMMDDHHMMSS_report.md`) includes per-arm metrics (citation_rate, retrieval_hit_rate, refusal_rate, avg_latency_ms) and 5 best / 5 worst examples. See [eval/README.md](../eval/README.md) for questions format and metrics.
+
 ## Guardrails
 
 The RAG service enforces fail-closed behavior through configurable guardrails.

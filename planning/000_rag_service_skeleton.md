@@ -76,4 +76,5 @@ Use numeric prefixes for planning documents in this folder:
 - `080_` – FastAPI endpoints (/chat, /feedback)
 - `085_` – Smoke / operational tests
 - `090_` – Interaction logging model (verification / optional answer_hash)
+- `100_` – Offline evaluation harness
 - etc.

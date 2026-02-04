@@ -80,3 +80,15 @@ def test_chat_passes_max_tokens_temperature(client):
     mock_rag.assert_called_once()
     assert mock_rag.call_args[1]["max_tokens"] == 100
     assert mock_rag.call_args[1]["temperature"] == 0.5
+
+
+def test_chat_uses_default_temperature_when_not_sent(client):
+    """POST /chat without temperature uses default 0.2."""
+    with patch("service.main.get_arm_stats", return_value={"A": {"wins": 0, "losses": 0}, "B": {"wins": 0, "losses": 0}, "C": {"wins": 0, "losses": 0}, "D": {"wins": 0, "losses": 0}}):
+        with patch("service.main.select_arm", return_value="A"):
+            with patch("service.main.rag_answer") as mock_rag:
+                mock_rag.return_value = {"answer": "x", "citations": [], "retrieval_info": {"top_k": 4, "scores": None}}
+                with patch("service.main.create_interaction"):
+                    client.post("/chat", json={"session_id": "s", "question": "Q"})
+    mock_rag.assert_called_once()
+    assert mock_rag.call_args[1]["temperature"] == 0.2

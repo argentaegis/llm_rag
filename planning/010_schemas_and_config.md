@@ -42,7 +42,7 @@ class Settings(BaseSettings):
 
 | Model | Fields |
 |-------|--------|
-| **ChatRequest** | `session_id`, `question`, `max_tokens?` (default 512), `temperature?` (default 0.3) |
+| **ChatRequest** | `session_id`, `question`, `max_tokens?` (default 512), `temperature?` (default 0.2) |
 | **Citation** | `doc_id`, `chunk_id`, `snippet` (short excerpt) |
 | **ChatResponse** | `request_id`, `answer`, `citations[]`, `arm_id`, `retrieval` (top_k, scores?), `latency_ms` |
 | **FeedbackRequest** | `request_id`, `reward` (Literal[0, 1]) |

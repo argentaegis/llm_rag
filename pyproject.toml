@@ -27,7 +27,7 @@ dev = [
 
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["common*", "service*", "ingest*"]
+include = ["common*", "service*", "ingest*", "eval*"]
 
 [tool.ruff]
 line-length = 100

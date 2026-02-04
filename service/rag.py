@@ -35,7 +35,7 @@ def rag_answer(
     arm_config: dict,
     index: str = "rag-chunks",
     max_tokens: int = 600,
-    temperature: float = 0.1,
+    temperature: float = 0.2,
 ) -> dict:
     """Generate RAG answer with citations, or refuse if insufficient evidence.
 
@@ -61,11 +61,17 @@ def rag_answer(
     chunks = retrieve(question, top_k=top_k, index=index)
     scores = [c.get("score", 0) for c in chunks]
 
+    doc_ids = list({c["doc_id"] for c in chunks}) if chunks else []
+
     if should_refuse(chunks):
         return {
             "answer": REFUSAL_MESSAGE,
             "citations": [],
-            "retrieval_info": {"top_k": top_k, "scores": scores if scores else None},
+            "retrieval_info": {
+                "top_k": top_k,
+                "scores": scores if scores else None,
+                "doc_ids": doc_ids,
+            },
         }
 
     contexts = [
@@ -89,5 +95,5 @@ def rag_answer(
     return {
         "answer": answer,
         "citations": citations,
-        "retrieval_info": {"top_k": top_k, "scores": scores},
+        "retrieval_info": {"top_k": top_k, "scores": scores, "doc_ids": doc_ids},
     }

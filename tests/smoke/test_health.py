@@ -8,9 +8,9 @@ pytestmark = pytest.mark.smoke
 
 def test_health_returns_ok(service_url: str) -> None:
     """GET /health returns 200 and {\"status\":\"ok\"}."""
-    from tests.smoke.conftest import skip_if_unreachable
+    from tests.smoke.conftest import require_reachable
 
-    skip_if_unreachable(service_url)
+    require_reachable(service_url)
     base = service_url.rstrip("/")
     resp = httpx.get(f"{base}/health", timeout=5.0)
     assert resp.status_code == 200

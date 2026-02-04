@@ -85,6 +85,18 @@ def test_rag_answer_truncates_snippet_to_200_chars():
     assert result["citations"][0]["snippet"] == "A" * 200
 
 
+def test_rag_answer_passes_default_temperature_to_generate():
+    """rag_answer calls generate with temperature=0.2 when not specified."""
+    with patch("service.rag.retrieve", return_value=[
+        {"doc_id": "d1", "chunk_id": "0", "text": "Context.", "score": 0.9},
+    ]):
+        with patch("service.rag.generate") as mock_generate:
+            mock_generate.return_value = "Answer"
+            rag_answer("Q?", {"top_k": 4, "prompt_variant": "A"})
+    mock_generate.assert_called_once()
+    assert mock_generate.call_args[1]["temperature"] == 0.2
+
+
 def test_retrieve_returns_empty_for_empty_question():
     """retrieve returns empty list for empty question (no embed/knn call)."""
     result = retrieve("", top_k=4)

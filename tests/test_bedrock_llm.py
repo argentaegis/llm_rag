@@ -40,7 +40,7 @@ def test_generate_calls_invoke_model_with_claude_format():
             body = json.loads(call_args.kwargs["body"])
             assert body["anthropic_version"] == "bedrock-2023-05-31"
             assert body["max_tokens"] == 600
-            assert body["temperature"] == 0.1
+            assert body["temperature"] == 0.2
             assert body["messages"][0]["role"] == "user"
             assert body["messages"][0]["content"][0]["text"] == "Hello"
             assert call_args.kwargs["modelId"] == "anthropic.claude-3-sonnet-v1"

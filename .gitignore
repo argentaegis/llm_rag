@@ -48,3 +48,6 @@ docs/*
 # ingested: ignore contents, retain folder via .gitkeep
 ingested/*
 !ingested/.gitkeep
+
+# eval: generated reports
+eval/reports/

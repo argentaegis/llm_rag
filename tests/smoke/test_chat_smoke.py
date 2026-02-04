@@ -15,9 +15,9 @@ UUID_PATTERN = re.compile(
 
 def test_chat_returns_valid_response(service_url: str) -> None:
     """POST /chat returns 200 with required keys and valid shape."""
-    from tests.smoke.conftest import skip_if_unreachable
+    from tests.smoke.conftest import require_full_rag_service
 
-    skip_if_unreachable(service_url)
+    require_full_rag_service(service_url)
     base = service_url.rstrip("/")
     resp = httpx.post(
         f"{base}/chat",
