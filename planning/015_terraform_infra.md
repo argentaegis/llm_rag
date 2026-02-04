@@ -49,4 +49,4 @@ Terraform-managed AWS infrastructure. DynamoDB tables provisioned via Terraform 
 
 ---
 
-Next: [16_terraform_apply_verify.md](16_terraform_apply_verify.md) – apply and verify table exists.
+Next: [016_terraform_apply_verify.md](016_terraform_apply_verify.md) – apply and verify table exists.

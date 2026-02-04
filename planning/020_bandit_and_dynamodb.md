@@ -11,7 +11,7 @@ Thompson Sampling across 4 arms with persistent win/loss counts in DynamoDB.
 ## Infrastructure (Terraform)
 
 - AWS resources are created and managed via Terraform in `infra/terraform/`.
-- Execute [15_terraform_infra.md](15_terraform_infra.md) before this step.
+- Execute [015_terraform_infra.md](015_terraform_infra.md) before this step.
 - Table name `rag_bandit_stats` is defined in Terraform; set `DDB_STATS_TABLE=rag_bandit_stats` in `.env` (or match Terraform output).
 
 ## Files to Create
@@ -38,7 +38,7 @@ Fixed 4 arms:
 
 ## DynamoDB Table: rag_bandit_stats
 
-Created by Terraform (see [15_terraform_infra.md](15_terraform_infra.md)). Schema:
+Created by Terraform (see [015_terraform_infra.md](015_terraform_infra.md)). Schema:
 
 - **Partition key:** `arm_id` (string)
 - **Attributes:** `wins` (int), `losses` (int), `updated_at` (ISO string)

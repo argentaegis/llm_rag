@@ -55,7 +55,7 @@ Verify the deployed or locally running RAG service responds correctly to real HT
 | Create | `tests/smoke/test_chat_smoke.py` | Chat endpoint smoke test (response shape; optional full flow) |
 | Create | `tests/smoke/test_feedback_smoke.py` | Feedback endpoint smoke test (404 case; full flow with chat) |
 | Modify | `pyproject.toml` | Register `smoke` marker; optionally add `httpx` if not present |
-| Modify | `planning/00_rag_service_skeleton.md` | Add `85_` to naming convention |
+| Modify | `planning/000_rag_service_skeleton.md` | Add `85_` to naming convention |
 
 ---
 
@@ -96,7 +96,7 @@ Add `httpx` to dependencies if not present (FastAPI/Starlette typically include 
 - `test_feedback_404_for_unknown_request_id`: POST /feedback with fake request_id. Assert 404 and "not found" in detail. No prior chat needed.
 - `test_feedback_full_flow`: POST /chat, extract request_id, POST /feedback with reward 1. Assert 200 and `{"ok":true}`. Skip if chat fails (e.g. AWS not configured).
 
-### 6. Update 00_ planning convention
+### 6. Update 000_ planning convention
 
 Add `85_` – Smoke / operational tests to naming list.
 

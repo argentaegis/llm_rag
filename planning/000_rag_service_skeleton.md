@@ -55,24 +55,25 @@ LLM_RAG/
 
 ## Recommended Order
 
-- **Step 0 first:** Repo bootstrap, Docker, minimal `/health`. Confirms tooling and runtime. Next: [10_schemas_and_config.md](10_schemas_and_config.md) (config + schemas).
+- **Step 0 first:** Repo bootstrap, Docker, minimal `/health`. Confirms tooling and runtime. Next: [010_schemas_and_config.md](010_schemas_and_config.md) (config + schemas).
 
 ---
 
 ## Planning File Naming Convention
 
 Use numeric prefixes for planning documents in this folder:
-- `00_` – Repo bootstrap (this document)
-- `01_` – API tests
-- `10_` – Shared schemas and config
-- `15_` – Terraform infra (DynamoDB tables)
-- `16_` – Terraform apply and verify
-- `20_` – Bandit + DynamoDB (requires 15_)
-- `30_` – OpenSearch vector client
-- `40_` – Chunking utilities + stable IDs
-- `50_` – Ingest pipeline (docs → text → chunks → embeddings → upsert)
-- `60_` – RAG core (retrieval + prompting + answer + citations)
-- `70_` – Guardrails (refusal threshold + injection resistance; verification)
-- `80_` – FastAPI endpoints (/chat, /feedback)
-- `85_` – Smoke / operational tests
+- `000_` – Repo bootstrap (this document)
+- `001_` – API tests
+- `010_` – Shared schemas and config
+- `015_` – Terraform infra (DynamoDB tables)
+- `016_` – Terraform apply and verify
+- `020_` – Bandit + DynamoDB (requires 015_)
+- `030_` – OpenSearch vector client
+- `040_` – Chunking utilities + stable IDs
+- `050_` – Ingest pipeline (docs → text → chunks → embeddings → upsert)
+- `060_` – RAG core (retrieval + prompting + answer + citations)
+- `070_` – Guardrails (refusal threshold + injection resistance; verification)
+- `080_` – FastAPI endpoints (/chat, /feedback)
+- `085_` – Smoke / operational tests
+- `090_` – Interaction logging model (verification / optional answer_hash)
 - etc.

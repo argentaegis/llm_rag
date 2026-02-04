@@ -2,7 +2,7 @@
 
 **Extracted from:** [llm_plan.md](llm_plan.md) Step 5.
 
-**Prerequisite:** Step 0 (repo bootstrap), Step 10 (schemas + config), Step 30 (OpenSearch client), Step 40 (chunking). OpenSearch Serverless must be provisioned via Terraform; apply and verify per [16_terraform_apply_verify](16_terraform_apply_verify.md).
+**Prerequisite:** Step 0 (repo bootstrap), Step 10 (schemas + config), Step 30 (OpenSearch client), Step 40 (chunking). OpenSearch Serverless must be provisioned via Terraform; apply and verify per [016_terraform_apply_verify](016_terraform_apply_verify.md).
 
 ---
 
@@ -10,9 +10,9 @@
 
 | Category | Requirement |
 |----------|-------------|
-| **Terraform** | OpenSearch Serverless from [30_opensearch_client](30_opensearch_client.md); no new Terraform for ingest |
+| **Terraform** | OpenSearch Serverless from [030_opensearch_client](030_opensearch_client.md); no new Terraform for ingest |
 | **Env vars** | `OPENSEARCH_ENDPOINT`, `AWS_REGION`, `BEDROCK_EMBED_MODEL_ID` (Titan V2, e.g. `amazon.titan-embed-text-v2:0`); AWS credentials (boto3 default chain) |
-| **IAM** | Bedrock `InvokeModel` for embeddings; OpenSearch data access policy (caller principal) per 30_ |
+| **IAM** | Bedrock `InvokeModel` for embeddings; OpenSearch data access policy (caller principal) per 030_ |
 | **Local** | `docs/` folder for input; optional `./docs` default |
 
 ---
@@ -21,8 +21,8 @@
 
 | Decision | Choice |
 |----------|--------|
-| Embedding model | Titan Text Embeddings V2, 512 dimensions (per [30_](30_opensearch_client.md)) |
-| Chunk params | 800/150 (per [40_](40_chunking_utilities.md)); overridable via CLI |
+| Embedding model | Titan Text Embeddings V2, 512 dimensions (per [030_](030_opensearch_client.md)) |
+| Chunk params | 800/150 (per [040_](040_chunking_utilities.md)); overridable via CLI |
 | Idempotency | Stable chunk `id` (SHA256) = upsert overwrite; re-run does not create duplicates |
 | Default index | `rag-chunks` (matches Terraform `opensearch_index_name`) |
 
@@ -82,7 +82,7 @@ python -m ingest.ingest --docs ./docs [--index rag-chunks] [--chunk-size 800] [-
 
 **Flow:**
 1. Walk `--docs` for `.txt`, `.md`, `.pdf`
-2. For each file: `extract_text` → `chunk_text` (from [40_](40_chunking_utilities.md))
+2. For each file: `extract_text` → `chunk_text` (from [040_](040_chunking_utilities.md))
 3. Collect all chunks; batch embed via `embed_texts`
 4. Add `vector` to each chunk; call `opensearch_client.upsert_chunks(index, chunks)`
 5. Log chunk count and upsert count
@@ -121,5 +121,5 @@ python -m ingest.ingest --docs ./docs [--index rag-chunks] [--chunk-size 800] [-
 
 ## Integration Notes
 
-- Pipeline consumes output of [40_chunking_utilities](40_chunking_utilities.md) and writes to [30_opensearch_client](30_opensearch_client.md).
+- Pipeline consumes output of [040_chunking_utilities](040_chunking_utilities.md) and writes to [030_opensearch_client](030_opensearch_client.md).
 - RAG retrieval (Step 6) will use the same index for `knn_search`.

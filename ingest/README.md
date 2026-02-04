@@ -7,7 +7,7 @@ Ingest documents from a local folder into OpenSearch Serverless. Extracts text, 
 - **`.env` file** – Required for all entrypoints. Copy from root: `cp .env.example .env`, then set real values as needed.
 - **Python 3.12+** with project installed: `pip install -e .`
 - **AWS credentials** configured (`aws configure` or env vars)
-- **OpenSearch Serverless** provisioned via Terraform ([planning/30_opensearch_client.md](../planning/30_opensearch_client.md))
+- **OpenSearch Serverless** provisioned via Terraform ([planning/030_opensearch_client.md](../planning/030_opensearch_client.md))
 - **IAM permissions**: Bedrock `InvokeModel` (embeddings), OpenSearch Serverless data access
 
 ## Environment Variables

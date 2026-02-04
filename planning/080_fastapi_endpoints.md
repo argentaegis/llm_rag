@@ -132,7 +132,7 @@ From [jd_hints.md](jd_hints.md):
 | Modify | `service/main.py` | Add POST /chat, POST /feedback; wire bandit, rag, storage |
 | Create | `tests/test_chat_endpoint.py` | API tests for /chat (mock RAG, bandit, storage) |
 | Create | `tests/test_feedback_endpoint.py` | API tests for /feedback |
-| Modify | `planning/00_rag_service_skeleton.md` | Add `80_` to naming convention |
+| Modify | `planning/000_rag_service_skeleton.md` | Add `80_` to naming convention |
 
 ---
 
@@ -223,7 +223,7 @@ def log_feedback(request_id: str, arm_id: str, reward: int) -> None:
 
 ### 8. Update Planning Convention
 
-- Add `80_` – FastAPI endpoints (/chat, /feedback) to `00_rag_service_skeleton.md`
+- Add `80_` – FastAPI endpoints (/chat, /feedback) to `000_rag_service_skeleton.md`
 
 ---
 

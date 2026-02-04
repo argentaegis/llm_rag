@@ -68,7 +68,7 @@ The following are **already implemented**:
 | Modify | `service/rag.py` | Use guardrails module; apply truncation to question and answer |
 | Modify | `common/config.py` | Add `max_question_chars`, `max_answer_chars` |
 | Modify | `service/README_service.md` | Longer Guardrails section documenting all guardrails |
-| Modify | `planning/00_rag_service_skeleton.md` | Add `70_` to naming convention |
+| Modify | `planning/000_rag_service_skeleton.md` | Add `70_` to naming convention |
 
 ---
 
@@ -89,7 +89,7 @@ Guardrails are already in place. Execute verification:
 3. **Document guardrail behavior**
    - Add short "Guardrails" section to `service/README_service.md` describing refusal and injection resistance
 
-4. **Update 00_ planning convention**
+4. **Update 000_ planning convention**
    - Add `70_` – Guardrails (verification) to naming list
 
 ### Option B: Extract guardrails module (implemented)

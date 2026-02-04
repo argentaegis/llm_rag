@@ -8,7 +8,7 @@
 
 | Decision | Choice |
 |----------|--------|
-| **Infrastructure** | Terraform (prefer Terraform for all infra); apply then verify as in [16_terraform_apply_verify.md](16_terraform_apply_verify.md) |
+| **Infrastructure** | Terraform (prefer Terraform for all infra); apply then verify as in [016_terraform_apply_verify.md](016_terraform_apply_verify.md) |
 | **When not configured** | Raise explicit error on call (do not no-op) |
 | **Embedding model** | Amazon Titan Text Embeddings V2, **512 dimensions** (cost reduction; avoid Titan G1/1536 or Cohere 1024 assumptions) |
 

@@ -1,6 +1,6 @@
 # Chunking Utilities + Stable IDs
 
-**Prerequisite:** Step 0 (repo bootstrap), Step 10 (schemas + config). No Terraform or AWS resources required; chunking is pure Python. Required for Step 5 (ingest pipeline) and aligns with [opensearch_client](30_opensearch_client.md) chunk schema.
+**Prerequisite:** Step 0 (repo bootstrap), Step 10 (schemas + config). No Terraform or AWS resources required; chunking is pure Python. Required for Step 5 (ingest pipeline) and aligns with [opensearch_client](030_opensearch_client.md) chunk schema.
 
 ---
 
@@ -52,7 +52,7 @@ def chunk_text(
 - For each chunk: compute `id = hashlib.sha256(f"{doc_id}:{i}:{chunk_text}".encode()).hexdigest()`
 - Return list of `{id, doc_id, chunk_id, text, source}` where `chunk_id = f"{doc_id}:{i}"`
 
-### 3. Chunk Schema (aligns with [30_opensearch_client](30_opensearch_client.md))
+### 3. Chunk Schema (aligns with [030_opensearch_client](030_opensearch_client.md))
 
 | Field | Example |
 |-------|---------|
