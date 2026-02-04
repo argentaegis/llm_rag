@@ -44,3 +44,7 @@ Thumbs.db
 # docs: ignore contents, retain folder via .gitkeep
 docs/*
 !docs/.gitkeep
+
+# ingested: ignore contents, retain folder via .gitkeep
+ingested/*
+!ingested/.gitkeep

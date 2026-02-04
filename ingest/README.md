@@ -25,7 +25,7 @@ Set these before running (e.g. in `.env` or export):
 
 ## Usage
 
-Place `.txt`, `.md`, and `.pdf` files in `docs/` at the repo root (create the folder if needed).
+Place `.txt`, `.md`, and `.pdf` files in `docs/` at the repo root (create the folder if needed). After successful ingest, files are moved to `ingested/` by default.
 
 ### Basic
 
@@ -41,6 +41,8 @@ python -m ingest.ingest --docs ./docs --index rag-chunks
 | `--index` | `rag-chunks` | OpenSearch index name |
 | `--chunk-size` | 800 | Max characters per chunk |
 | `--overlap` | 150 | Overlap between adjacent chunks |
+| `--ingested` | `./ingested` | Move processed files here after ingest |
+| `--no-move` | | Do not move files (keep in `--docs`) |
 
 ### Examples
 
@@ -73,6 +75,7 @@ Files are discovered recursively under `--docs`. Unsupported extensions are skip
 3. **Chunk** – Split into overlapping chunks (stable IDs via SHA256)
 4. **Embed** – Bedrock Titan V2, 512 dimensions
 5. **Upsert** – Bulk index chunks into OpenSearch
+6. **Move** – Move processed files to `--ingested` (default `./ingested`), preserving subdir structure
 
 Chunks include: `id`, `doc_id`, `chunk_id`, `text`, `source`, `vector`.
 

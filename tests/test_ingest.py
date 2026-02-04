@@ -23,7 +23,7 @@ def test_run_calls_pipeline(mock_extract, mock_chunk, mock_embed, mock_upsert):
             {"id": "x", "doc_id": "doc", "chunk_id": "doc:0", "text": "Hello world", "source": "doc.txt"}
         ]
         mock_embed.return_value = [[0.1] * 512]
-        run(docs_path=d, index="test-index", chunk_size=800, overlap=150)
+        run(docs_path=d, index="test-index", chunk_size=800, overlap=150, ingested_path=None)
     mock_extract.assert_called_once()
     mock_chunk.assert_called_once()
     mock_embed.assert_called_once_with(["Hello world"])
@@ -41,7 +41,7 @@ def test_run_empty_docs_skips_upsert(mock_extract, mock_chunk, mock_embed, mock_
     """run() with no supported files does not call upsert."""
     with tempfile.TemporaryDirectory() as d:
         # Empty dir - no .txt/.md/.pdf
-        run(docs_path=d, index="test-index", chunk_size=800, overlap=150)
+        run(docs_path=d, index="test-index", chunk_size=800, overlap=150, ingested_path=None)
     mock_upsert.assert_not_called()
 
 
@@ -55,7 +55,7 @@ def test_run_skips_failed_extract(mock_extract, mock_chunk, mock_embed, mock_ups
         path = Path(d) / "doc.txt"
         path.write_text("x")
         mock_extract.side_effect = [ValueError("bad")]
-        run(docs_path=d, index="test-index", chunk_size=800, overlap=150)
+        run(docs_path=d, index="test-index", chunk_size=800, overlap=150, ingested_path=None)
     mock_chunk.assert_not_called()
     mock_upsert.assert_not_called()
 
@@ -63,4 +63,28 @@ def test_run_skips_failed_extract(mock_extract, mock_chunk, mock_embed, mock_ups
 def test_run_invalid_docs_path_exits():
     """run() exits when docs path is not a directory."""
     with pytest.raises(SystemExit):
-        run(docs_path="/nonexistent/path/xyz", index="test", chunk_size=800, overlap=150)
+        run(docs_path="/nonexistent/path/xyz", index="test", chunk_size=800, overlap=150, ingested_path=None)
+
+
+@patch("ingest.ingest.upsert_chunks")
+@patch("ingest.ingest.embed_texts")
+@patch("ingest.ingest.chunk_text")
+@patch("ingest.ingest.extract_text")
+def test_run_moves_to_ingested(mock_extract, mock_chunk, mock_embed, mock_upsert):
+    """run() moves processed files to ingested/ after successful upsert."""
+    mock_extract.return_value = "Hello world"
+    mock_chunk.return_value = [
+        {"id": "x", "doc_id": "doc", "chunk_id": "doc:0", "text": "Hello world", "source": "doc.txt"}
+    ]
+    mock_embed.return_value = [[0.1] * 512]
+    with tempfile.TemporaryDirectory() as d:
+        docs_dir = Path(d) / "docs"
+        docs_dir.mkdir()
+        ingested_dir = Path(d) / "ingested"
+        path = docs_dir / "doc.txt"
+        path.write_text("Hello world")
+        run(docs_path=str(docs_dir), index="test", chunk_size=800, overlap=150, ingested_path=str(ingested_dir))
+        assert not path.exists()
+        dest = ingested_dir / "doc.txt"
+        assert dest.exists()
+        assert dest.read_text() == "Hello world"
