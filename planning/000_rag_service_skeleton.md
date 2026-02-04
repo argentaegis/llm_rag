@@ -77,4 +77,6 @@ Use numeric prefixes for planning documents in this folder:
 - `085_` – Smoke / operational tests
 - `090_` – Interaction logging model (verification / optional answer_hash)
 - `100_` – Offline evaluation harness
+- `110_` – Minimal infra notes (enough for interview)
+- `120_` – Component documentation (purpose, flow, rationale)
 - etc.
