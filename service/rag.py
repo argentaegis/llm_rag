@@ -1,13 +1,12 @@
 """RAG core: retrieval, prompting, answer generation with citations."""
 
-from common.config import settings
 from common.opensearch_client import knn_search
 from ingest.bedrock_embeddings import embed_texts
 
 from service.bedrock_llm import generate
+from service.guardrails import REFUSAL_MESSAGE, should_refuse, truncate_answer, truncate_question
 from service.prompts import build_prompt
 
-REFUSAL_MESSAGE = "Insufficient evidence in the documents."
 SNIPPET_MAX_LEN = 200
 
 
@@ -58,13 +57,11 @@ def rag_answer(
     top_k = arm_config.get("top_k", 4)
     prompt_variant = arm_config.get("prompt_variant", "A")
 
+    question = truncate_question(question)
     chunks = retrieve(question, top_k=top_k, index=index)
     scores = [c.get("score", 0) for c in chunks]
-    max_score = max(scores) if scores else 0.0
-    threshold = settings.similarity_threshold
 
-    # Refuse if no evidence or scores below threshold
-    if not chunks or max_score < threshold:
+    if should_refuse(chunks):
         return {
             "answer": REFUSAL_MESSAGE,
             "citations": [],
@@ -77,6 +74,7 @@ def rag_answer(
     ]
     prompt = build_prompt(prompt_variant, question, contexts)
     answer = generate(prompt, max_tokens=max_tokens, temperature=temperature)
+    answer = truncate_answer(answer)
 
     # Build citations: truncate text to SNIPPET_MAX_LEN for snippet
     citations = [

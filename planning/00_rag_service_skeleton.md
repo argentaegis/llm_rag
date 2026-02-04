@@ -72,4 +72,5 @@ Use numeric prefixes for planning documents in this folder:
 - `40_` – Chunking utilities + stable IDs
 - `50_` – Ingest pipeline (docs → text → chunks → embeddings → upsert)
 - `60_` – RAG core (retrieval + prompting + answer + citations)
+- `70_` – Guardrails (refusal threshold + injection resistance; verification)
 - etc.

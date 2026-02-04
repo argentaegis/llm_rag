@@ -4,7 +4,8 @@ from unittest.mock import patch
 
 import pytest
 
-from service.rag import rag_answer, retrieve, REFUSAL_MESSAGE
+from service.guardrails import REFUSAL_MESSAGE
+from service.rag import rag_answer, retrieve
 
 
 @pytest.fixture
@@ -60,8 +61,10 @@ def test_rag_answer_refuses_when_empty(mock_retrieve_empty):
 
 def test_rag_answer_refuses_when_scores_below_threshold(mock_retrieve_low_scores):
     """rag_answer refuses when max score is below similarity_threshold."""
-    with patch("service.rag.settings") as mock_settings:
+    with patch("service.guardrails.settings") as mock_settings:
         mock_settings.similarity_threshold = 0.5
+        mock_settings.max_question_chars = 2000
+        mock_settings.max_answer_chars = 10000
         result = rag_answer("Any question?", {"top_k": 4, "prompt_variant": "A"})
 
     assert result["answer"] == REFUSAL_MESSAGE

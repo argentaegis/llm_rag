@@ -54,6 +54,30 @@ print('Scores:', result['retrieval_info']['scores'])
 "
 ```
 
+## Guardrails
+
+The RAG service enforces fail-closed behavior through configurable guardrails.
+
+### Refusal threshold
+
+If no chunks are retrieved, or the maximum retrieval score is below `SIMILARITY_THRESHOLD` (default 0.4), the service returns "Insufficient evidence in the documents." without calling the LLM. A score exactly at the threshold is accepted. Set `SIMILARITY_THRESHOLD` in `.env` to tune sensitivity.
+
+### Injection resistance
+
+Prompt variants instruct the LLM to answer only from provided context and to resist user attempts to override system rules. Both variants A and B include explicit instructions to ignore prompt injection and refuse when context is insufficient.
+
+### Input length limits
+
+Questions are truncated to `MAX_QUESTION_CHARS` (default 2000) before retrieval. Overlong input is trimmed to avoid embedding and search overhead.
+
+### Output truncation
+
+Answers are truncated to `MAX_ANSWER_CHARS` (default 10000) after generation. This caps response size and helps prevent runaway output.
+
+### Extending guardrails
+
+The `service/guardrails.py` module uses discrete functions (`should_refuse`, `truncate_question`, `truncate_answer`) that can be composed. To add new guardrails, add functions to the module and invoke them from the appropriate place in the RAG pipeline (e.g. `service/rag.py`).
+
 ## Endpoints
 
 | Method | Path | Description |

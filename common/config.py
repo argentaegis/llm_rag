@@ -15,6 +15,8 @@ class Settings(BaseSettings):
     ddb_interactions_table: str
     log_level: str = "INFO"
     similarity_threshold: float = 0.4
+    max_question_chars: int = 2000
+    max_answer_chars: int = 10000
 
     model_config = {"env_file": ".env", "extra": "ignore"}
 
