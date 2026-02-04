@@ -73,4 +73,6 @@ Use numeric prefixes for planning documents in this folder:
 - `50_` – Ingest pipeline (docs → text → chunks → embeddings → upsert)
 - `60_` – RAG core (retrieval + prompting + answer + citations)
 - `70_` – Guardrails (refusal threshold + injection resistance; verification)
+- `80_` – FastAPI endpoints (/chat, /feedback)
+- `85_` – Smoke / operational tests
 - etc.

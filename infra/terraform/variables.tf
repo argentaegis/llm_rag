@@ -10,6 +10,12 @@ variable "stats_table_name" {
   default     = "rag_bandit_stats"
 }
 
+variable "interactions_table_name" {
+  description = "DynamoDB table name for interaction logs"
+  type        = string
+  default     = "rag_interactions"
+}
+
 variable "opensearch_collection_name" {
   description = "OpenSearch Serverless collection name"
   type        = string

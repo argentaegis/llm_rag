@@ -4,11 +4,17 @@ FastAPI service for AWS Bedrock RAG with citations and Thompson Sampling bandit.
 
 ## Quick Run (Docker)
 
-From the repo root:
+From the repo root (requires `.env` with AWS/Bedrock/OpenSearch/DynamoDB config):
 
 ```bash
 docker build -f service/Dockerfile -t rag-service .
-docker run -p 8000:8000 rag-service
+docker run -p 8000:8000 --env-file .env rag-service
+```
+
+If `/chat` returns 500, the container may lack AWS credentials. Pass them via `.env` (AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY) or mount credentials:
+
+```bash
+docker run -p 8000:8000 -v ~/.aws:/root/.aws:ro --env-file .env rag-service
 ```
 
 Then:
@@ -16,7 +22,25 @@ Then:
 ```bash
 curl http://localhost:8000/health
 # {"status":"ok"}
+
+# Verify chat backends are configured
+curl http://localhost:8000/ready
+# 200 + {"ready":true,"checks":{...}} if OK; 503 if misconfigured
 ```
+
+## Verify Docker configuration
+
+If `/chat` returns 500 or smoke tests fail, the container may be misconfigured:
+
+```bash
+# Check running service
+./tools/verify_docker_config.sh
+
+# Or start container with correct env and verify
+./tools/verify_docker_config.sh --start
+```
+
+Ensure `docker run` includes `--env-file .env` so the container gets AWS/Bedrock/OpenSearch/DynamoDB config. The `/ready` endpoint reports which backends are configured (200=OK, 503=misconfigured).
 
 ## Local Run
 
@@ -78,10 +102,73 @@ Answers are truncated to `MAX_ANSWER_CHARS` (default 10000) after generation. Th
 
 The `service/guardrails.py` module uses discrete functions (`should_refuse`, `truncate_question`, `truncate_answer`) that can be composed. To add new guardrails, add functions to the module and invoke them from the appropriate place in the RAG pipeline (e.g. `service/rag.py`).
 
+## Smoke tests
+
+Requires the service to be running. Run with:
+
+```bash
+pytest tests/smoke/ -m smoke -v
+```
+
+Or with a custom URL:
+
+```bash
+SERVICE_URL=http://localhost:8000 pytest tests/smoke/ -m smoke -v
+```
+
+Smoke tests are excluded from the default `pytest` run (unit tests only).
+
 ## Endpoints
 
 | Method | Path | Description |
 |--------|------|-------------|
 | GET | /health | Health check |
-| POST | /chat | Chat with RAG (coming in Step 8) |
-| POST | /feedback | Submit feedback (coming in Step 8) |
+| GET | /ready | Readiness: config and backends for /chat (200=OK, 503=misconfigured) |
+| POST | /chat | Chat with RAG; returns answer, citations, arm_id, request_id |
+| POST | /feedback | Submit feedback (reward 0 or 1) for a chat request |
+
+### Exercise endpoints with curl
+
+With the server running (`docker run -p 8000:8000 --env-file .env rag-service` or `uvicorn service.main:app --port 8000`):
+
+```bash
+# 0. Verify backends are ready (200 = OK)
+curl -s http://localhost:8000/ready
+
+# 1. Health check
+curl -s http://localhost:8000/health
+
+# 2. Chat (requires AWS/Bedrock/OpenSearch configured; index populated)
+curl -s -X POST http://localhost:8000/chat \
+  -H "Content-Type: application/json" \
+  -d '{"session_id": "s1", "question": "Who is Andrew?"}'
+
+# 3. Chat with optional max_tokens and temperature
+curl -s -X POST http://localhost:8000/chat \
+  -H "Content-Type: application/json" \
+  -d '{"session_id": "s1", "question": "What skills does Andrew have?", "max_tokens": 256, "temperature": 0.2}'
+
+# 4. Feedback (requires a real request_id from step 2)
+# Replace YOUR_REQUEST_ID with the request_id from a prior chat response
+curl -s -X POST http://localhost:8000/feedback \
+  -H "Content-Type: application/json" \
+  -d '{"request_id": "YOUR_REQUEST_ID", "reward": 1}'
+
+# 5. Feedback with unknown request_id (expect 404)
+curl -s -w "\nHTTP_STATUS:%{http_code}\n" -X POST http://localhost:8000/feedback \
+  -H "Content-Type: application/json" \
+  -d '{"request_id": "00000000-0000-0000-0000-000000000000", "reward": 1}'
+```
+
+**Full flow (chat → feedback):**
+
+```bash
+RESP=$(curl -s -X POST http://localhost:8000/chat -H "Content-Type: application/json" -d '{"session_id":"demo","question":"Who is Andrew?"}')
+REQUEST_ID=$(echo "$RESP" | python3 -c "import sys,json; d=json.load(sys.stdin); print(d.get('request_id',''))" 2>/dev/null) || true
+if [ -n "$REQUEST_ID" ]; then
+  echo "request_id: $REQUEST_ID"
+  curl -s -X POST http://localhost:8000/feedback -H "Content-Type: application/json" -d "{\"request_id\":\"$REQUEST_ID\",\"reward\":1}"
+else
+  echo "Chat failed. Check: curl -s http://localhost:8000/ready"
+fi
+```

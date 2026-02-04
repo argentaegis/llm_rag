@@ -1,5 +1,29 @@
 # Tools
 
+## export_aws_to_env.sh
+
+Append AWS credentials from `aws configure` (or env) to `.env`. Use when the Docker container needs credentials.
+
+```bash
+./tools/export_aws_to_env.sh
+```
+
+## verify_docker_config.sh
+
+Verify Docker container configuration. Use when `/chat` returns 500 or smoke tests fail.
+
+**Usage (from repo root):**
+
+```bash
+# Check a running service at localhost:8000
+./tools/verify_docker_config.sh
+
+# Start container with --env-file .env, verify, then stop
+./tools/verify_docker_config.sh --start
+```
+
+Requires: `.env`, `curl`, `docker`. The script calls `/ready` and reports which backends are configured.
+
 ## reset_and_reingest.py
 
 Reset the RAG index and re-ingest from scratch. Use when you have duplicate embeddings or want a clean slate.
