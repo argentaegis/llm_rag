@@ -49,5 +49,12 @@ docs/*
 ingested/*
 !ingested/.gitkeep
 
-# eval: generated reports
+# eval: generated reports, personal questions
 eval/reports/
+eval/questions.jsonl
+
+# service: local readme (may contain personal examples)
+service/README_service.md
+
+# project archives (for sharing/evaluation)
+LLM_RAG.zip

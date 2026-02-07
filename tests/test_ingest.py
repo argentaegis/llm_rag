@@ -20,7 +20,7 @@ def test_run_calls_pipeline(mock_extract, mock_chunk, mock_embed, mock_upsert):
         path.write_text("Hello world")
         mock_extract.return_value = "Hello world"
         mock_chunk.return_value = [
-            {"id": "x", "doc_id": "doc", "chunk_id": "doc:0", "text": "Hello world", "source": "doc.txt"}
+            {"stable_id": "x", "doc_id": "doc", "chunk_id": "doc:0", "text": "Hello world", "source": "doc.txt"}
         ]
         mock_embed.return_value = [[0.1] * 512]
         run(docs_path=d, index="test-index", chunk_size=800, overlap=150, ingested_path=None)
@@ -74,7 +74,7 @@ def test_run_moves_to_ingested(mock_extract, mock_chunk, mock_embed, mock_upsert
     """run() moves processed files to ingested/ after successful upsert."""
     mock_extract.return_value = "Hello world"
     mock_chunk.return_value = [
-        {"id": "x", "doc_id": "doc", "chunk_id": "doc:0", "text": "Hello world", "source": "doc.txt"}
+        {"stable_id": "x", "doc_id": "doc", "chunk_id": "doc:0", "text": "Hello world", "source": "doc.txt"}
     ]
     mock_embed.return_value = [[0.1] * 512]
     with tempfile.TemporaryDirectory() as d:

@@ -20,7 +20,7 @@ def test_short_text_single_chunk():
     assert chunks[0]["text"] == text
     assert chunks[0]["doc_id"] == "d1"
     assert chunks[0]["source"] == "doc1.txt"
-    assert len(chunks[0]["id"]) == 64  # SHA256 hex
+    assert len(chunks[0]["stable_id"]) == 32  # SHA256 hex truncated
 
 
 def test_stability():
@@ -29,7 +29,7 @@ def test_stability():
     a = chunk_text(text, "doc1", "src")
     b = chunk_text(text, "doc1", "src")
     assert a == b
-    assert a[0]["id"] == b[0]["id"]
+    assert a[0]["stable_id"] == b[0]["stable_id"]
     assert a[0]["chunk_id"] == b[0]["chunk_id"]
 
 
@@ -55,16 +55,16 @@ def test_chunk_id_format():
 
 
 def test_schema_fields():
-    """Each chunk has id, doc_id, chunk_id, text, source."""
+    """Each chunk has stable_id, doc_id, chunk_id, text, source."""
     chunks = chunk_text("hello", "d1", "s")
     assert len(chunks) == 1
     c = chunks[0]
-    assert "id" in c
+    assert "stable_id" in c
     assert "doc_id" in c
     assert "chunk_id" in c
     assert "text" in c
     assert "source" in c
-    assert set(c.keys()) == {"id", "doc_id", "chunk_id", "text", "source"}
+    assert set(c.keys()) == {"stable_id", "doc_id", "chunk_id", "text", "source"}
 
 
 def test_overlap_clamped():
@@ -73,4 +73,4 @@ def test_overlap_clamped():
     chunks = chunk_text(text, "d1", "s", chunk_size=800, overlap=900)
     assert len(chunks) >= 1
     for c in chunks:
-        assert "id" in c and "chunk_id" in c and "text" in c
+        assert "stable_id" in c and "chunk_id" in c and "text" in c

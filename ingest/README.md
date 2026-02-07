@@ -77,11 +77,11 @@ Files are discovered recursively under `--docs`. Unsupported extensions are skip
 5. **Upsert** – Bulk index chunks into OpenSearch
 6. **Move** – Move processed files to `--ingested` (default `./ingested`), preserving subdir structure
 
-Chunks include: `id`, `doc_id`, `chunk_id`, `text`, `source`, `vector`.
+Chunks include: `stable_id`, `doc_id`, `chunk_id`, `text`, `source`, `vector`.
 
 ## Idempotency
 
-**OpenSearch Serverless limitation:** Vector collections do not support custom document IDs in bulk index. Re-running ingest on the same docs will create additional documents (duplicates). For a clean re-ingest, delete the index first or use a different index name.
+Re-running ingest on the same documents does not create duplicates. We search for existing documents by `source`, bulk delete them by `_id`, then bulk index the new chunks. Chunks include `stable_id` (32-char hex from sha256(source||normalized_text)) for debugging.
 
 ## Output
 

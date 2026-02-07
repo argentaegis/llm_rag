@@ -1,12 +1,15 @@
 """OpenSearch Serverless vector client for RAG (Titan V2, 512 dims)."""
 
+import logging
 import re
 
 import boto3
 from opensearchpy import AWSV4SignerAuth, OpenSearch, RequestsHttpConnection
+from opensearchpy.exceptions import NotFoundError
 
 from common.config import settings
 
+logger = logging.getLogger(__name__)
 OPENSEARCH_NOT_CONFIGURED_MSG = "OpenSearch not configured: OPENSEARCH_ENDPOINT is empty"
 
 
@@ -23,6 +26,7 @@ def _get_client():
         use_ssl=True,
         verify_certs=True,
         connection_class=RequestsHttpConnection,
+        timeout=120,
     )
 
 
@@ -44,23 +48,45 @@ def _ensure_index(client: OpenSearch, index: str) -> None:
                         "chunk_id": {"type": "keyword"},
                         "text": {"type": "text"},
                         "source": {"type": "keyword"},
+                        "stable_id": {"type": "keyword"},
                     }
                 },
             },
         )
 
 
-def upsert_chunks(index: str, chunks: list[dict]) -> None:
-    """Upsert chunks to OpenSearch index.
-    Each chunk dict: id, vector, doc_id, chunk_id, text, source.
-    Raises RuntimeError if OPENSEARCH_ENDPOINT is empty."""
-    if not settings.opensearch_endpoint:
-        raise RuntimeError(OPENSEARCH_NOT_CONFIGURED_MSG)
-    client = _get_client()
-    _ensure_index(client, index)
+def _delete_docs_by_source(client, index: str, source: str) -> int:
+    """Delete documents matching source. Returns count deleted.
+    Uses search + bulk delete (AOSS supports these; delete_by_query is not supported).
+    Catches NotFoundError: AOSS can return index_not_found for search right after create (eventual consistency)."""
+    if not client.indices.exists(index=index):
+        return 0
+    try:
+        resp = client.search(
+            index=index,
+            body={
+                "query": {"term": {"source": source}},
+                "size": 10000,
+                "_source": False,
+            },
+        )
+    except NotFoundError:
+        return 0  # Index not ready yet or gone; nothing to delete
+    hits = resp.get("hits", {}).get("hits", [])
+    if not hits:
+        return 0
+    ids = [h["_id"] for h in hits]
+    delete_actions = [{"delete": {"_index": index, "_id": doc_id}} for doc_id in ids]
+    client.bulk(body=delete_actions)
+    return len(ids)
+
+
+def _build_bulk_actions(index: str, chunks: list[dict]) -> list:
+    """Build bulk index actions (list of action+doc pairs) for given chunks.
+    AOSS does not support _id in bulk index; we achieve idempotency via
+    search + bulk-delete by _id before indexing."""
     actions = []
     for chunk in chunks:
-        # OpenSearch Serverless vector collections do not support _id in bulk index
         actions.append({"index": {"_index": index}})
         actions.append(
             {
@@ -69,11 +95,32 @@ def upsert_chunks(index: str, chunks: list[dict]) -> None:
                 "chunk_id": chunk["chunk_id"],
                 "text": chunk["text"],
                 "source": chunk.get("source", ""),
+                "stable_id": chunk.get("stable_id", chunk.get("id", "")),
             }
         )
+    return actions
+
+
+def upsert_chunks(index: str, chunks: list[dict]) -> None:
+    """Upsert chunks to OpenSearch (idempotent per source).
+    Each chunk dict: stable_id, vector, doc_id, chunk_id, text, source.
+    Deletes existing docs by source before indexing (search + bulk delete).
+    AOSS does not support _id in bulk index or delete_by_query. Raises RuntimeError if OPENSEARCH_ENDPOINT is empty."""
+    if not settings.opensearch_endpoint:
+        raise RuntimeError(OPENSEARCH_NOT_CONFIGURED_MSG)
+    client = _get_client()
+    _ensure_index(client, index)
+    unique_sources = {chunk.get("source", "") for chunk in chunks}
+    deleted_total = 0
+    for source in unique_sources:
+        n = _delete_docs_by_source(client, index, source)
+        deleted_total += n
+    if deleted_total:
+        logger.info("Deleted %d existing doc(s) for %d source(s)", deleted_total, len(unique_sources))
+    actions = _build_bulk_actions(index, chunks)
     if actions:
-        # OpenSearch Serverless does not support refresh=true on bulk
         resp = client.bulk(body=actions)
+        logger.info("Indexed %d chunk(s)", len(chunks))
         if resp.get("errors"):
             failed = [i for i in resp.get("items", []) if "index" in i and i["index"].get("error")]
             err_msg = "; ".join(
